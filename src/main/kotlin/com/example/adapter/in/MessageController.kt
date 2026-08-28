@@ -29,11 +29,6 @@ class MessageController(
         }
     }
 
-    @Get(value = "/probeEvent", produces = [MediaType.TEXT_EVENT_STREAM])
-    fun probeEvent(): Flow<AgentEvent> = flow {
-        emit(ClientRequestEvent("test", "myInputValue", 0))
-    }
-
     @Get(value = "/message")
     fun processMessage(message: String): List<String> {
         return messageProcessorService.processMessage(message)

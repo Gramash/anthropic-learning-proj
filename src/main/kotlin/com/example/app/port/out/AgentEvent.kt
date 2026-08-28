@@ -10,12 +10,12 @@ sealed interface AgentEvent {
 
 @Serdeable
 data class ClientRequestEvent(
-    val name: String, val input: String, override val turn: Int, override val type: String = "client_request"
+    val input: String, override val turn: Int, override val type: String = "client_request"
 ) : AgentEvent
 
 @Serdeable
 data class ToolUseEvent(
-    val name: String, val input: String, override val turn: Int, override val type: String = "tool_use"
+    val name: String, val input: List<String>, override val turn: Int, override val type: String = "tool_use"
 ) : AgentEvent
 
 @Serdeable
